@@ -237,6 +237,8 @@
         if (!j || !j.tag_name) return;
         info = { v: j.tag_name.replace(/^v/, ''), d: (j.published_at || '').slice(0, 10) }; ver();
         var body = (j.body || '').replace(/\r/g, '').replace(/^\s*SHA256\b.*$/gim, '').trim();
+        var parts = body.split(/^\s*(Teachers' Assistant|Perfect Talk)\s*:\s*/im);
+        if (parts.length > 2) { var own = ''; for (var i = 1; i < parts.length - 1; i += 2) if (parts[i].toLowerCase() === 'teachers\' assistant') own = parts[i + 1].trim(); body = own; }
         if (body) {   // the release notes, so the page always shows what is new
           document.getElementById('newv').textContent = info.v;
           document.getElementById('notes').textContent = body.split(/(?<=\.)\s+/).join('\n• ').replace(/^/, '• ');

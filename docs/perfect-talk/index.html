@@ -202,13 +202,16 @@
         <p><span class="ar">اقرأ قطعة، وشوف قلت إيه صح، ودرّب الكلمات اللي فاتتك.</span><span class="en">Read a passage, see what went well, and drill the words you missed.</span></p></div>
     </div>
     <div class="group"><span class="ar">اتعلّم واختبر نفسك</span><span class="en">Learn and test</span></div>
-    <div class="feats three">
+    <div class="feats four">
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11 6 5M12 11l6-6M6 5v4M6 5h4M18 5v4M18 5h-4"/></svg></div>
         <h3><span class="ar">دروس يومية</span><span class="en">Daily lessons</span></h3>
         <p><span class="ar">9 مسارات (محادثة، شغل، مقابلات، آيلتس، سفر...) ودرس يومي من 4 خطوات، وتحدّي 30 يوم.</span><span class="en">9 paths (conversation, work, interviews, IELTS, travel…), a daily 4-step lesson and a 30-day challenge.</span></p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg></div>
         <h3><span class="ar">اختبارات بتقارير</span><span class="en">Tests with reports</span></h3>
-        <p><span class="ar">اختبار مستوى، آيلتس speaking كامل، مقابلة شغل تجريبية، وكتابة آيلتس، وتقرير مفصّل لكل واحد.</span><span class="en">A level test, a full IELTS speaking mock, a mock job interview and IELTS writing, each with a full report.</span></p></div>
+        <p><span class="ar">اختبار مستوى ومقابلة شغل تجريبية، وتقرير مفصّل لكل واحد.</span><span class="en">A level test and a mock job interview, each with a full report.</span></p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/></svg></div>
+        <h3><span class="ar">قسم الآيلتس</span><span class="en">IELTS section</span></h3>
+        <p><span class="ar">محادثة بالأجزاء مع ممتحن تختار لهجته، واختبار كامل، وكتابة Task 1 و 2، وكلمات المواضيع، ونصايح ونتايجك.</span><span class="en">Speaking by part with an examiner whose accent you choose, a full mock, Writing Task 1 and 2, theme vocabulary, tips and your bands.</span></p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></div>
         <h3><span class="ar">كلمات وكويزات</span><span class="en">Words &amp; quizzes</span></h3>
         <p><span class="ar">بنك كلماتك ببطاقات ومراجعة على فترات، وكويزات قواعد ومفردات آيلتس وتعبيرات واستماع.</span><span class="en">Your word bank with flashcards and spaced review, plus grammar, IELTS vocabulary, idioms and listening quizzes.</span></p></div>
@@ -252,6 +255,7 @@
       <li><span class="ar">ميكروفون (سماعة بميكروفون أحسن)</span><span class="en">A microphone (a headset is best)</span></li>
       <li><span class="ar">إنترنت أثناء التدريب</span><span class="en">Internet while you practise</span></li>
       <li><span class="ar">أي إيميل لحسابك</span><span class="en">Any email for your account</span></li>
+      <li><span class="ar">ذكاء اصطناعي مجاني جاهز جوه البرنامج، من غير ما توصّل أي حاجة</span><span class="en">A free AI ready inside the app: nothing to connect</span></li>
       <li><span class="ar">بيشتغل جنب برنامج المعلم من غير مشاكل</span><span class="en">Works side by side with the teachers' app</span></li>
       <li><span class="ar">التحديثات بتنزل لوحدها من جوه البرنامج</span><span class="en">Updates come by themselves inside the app</span></li>
     </ul>
@@ -303,6 +307,8 @@
         if (!hasPt) return;
         info = { v: j.tag_name.replace(/^v/, ''), d: (j.published_at || '').slice(0, 10) }; ver();
         var body = (j.body || '').replace(/\r/g, '').replace(/^\s*SHA256\b.*$/gim, '').trim();
+        var parts = body.split(/^\s*(Teachers' Assistant|Perfect Talk)\s*:\s*/im);
+        if (parts.length > 2) { var own = ''; for (var i = 1; i < parts.length - 1; i += 2) if (parts[i].toLowerCase() === 'perfect talk') own = parts[i + 1].trim(); body = own; }
         if (body) {
           document.getElementById('newv').textContent = info.v;
           document.getElementById('notes').textContent = body.split(/(?<=\.)\s+/).join('\n• ').replace(/^/, '• ');
