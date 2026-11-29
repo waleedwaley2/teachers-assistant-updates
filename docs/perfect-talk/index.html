@@ -3,228 +3,273 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Perfect Talk with Waleed Waley</title>
-<meta name="description" content="Perfect Talk with Waleed Waley: practise speaking English on your Windows PC with IELTS-style feedback, shadowing, conversation, reading aloud, lessons and tests.">
+<title>Perfect Talk with Waleed Waley · بيرفكت توك</title>
+<meta name="description" content="Perfect Talk with Waleed Waley: practise speaking English every day on Windows: shadowing, a speaking coach, conversation, IELTS courses, free films and radio.">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Cairo:wght@500;700;800;900&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --midnight: #0e1b4d; --midnight2: #16276b; --royal: #1e3fa6; --aqua: #0fa3ae; --aqua-b: #3dd5dc;
-    --gold: #c98a0b; --gold-b: #f2c14e; --ink: #14204a; --soft: #55618a; --canvas: #eef3f4; --line: #dce4ec; --card: #fff;
-    --forest: #0e6b47;
+    --midnight: #0B1F7A; --cobalt: #1D3FD6; --cobalt2: #3D6BFF; --yellow: #FFD21F; --ink: #0A1440; --soft: #4A5684;
+    --canvas: #F3F6FC; --line: #DDE4F3; --tint: #EAF0FF; --ytint: #FFF8E1; --green: #13844F; --white: #ffffff;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; color: var(--ink); background: var(--canvas); line-height: 1.7; }
-  a { color: var(--royal); }
+  body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.65;
+         font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; font-weight: 700; }
+  html[lang="en"] body { font-family: 'Barlow', 'Segoe UI', sans-serif; font-weight: 600; }
+  h1, h2, h3, .brand b { font-family: 'Cairo', sans-serif; font-weight: 900; letter-spacing: 0; }
+  html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] .brand b { font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 800; }
+  a { color: var(--cobalt); }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
   .en { display: none; }
   html[lang="en"] .ar { display: none; }
   html[lang="en"] .en { display: revert; }
-  h1, h2, h3, .display { font-family: 'Barlow Semi Condensed', 'Cairo', sans-serif; letter-spacing: .2px; }
-  html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-family: 'Cairo', sans-serif; letter-spacing: 0; }
-  :focus-visible { outline: 3px solid var(--gold-b); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
 
-  /* ---------- hero ---------- */
-  header { background: radial-gradient(1200px 500px at 85% 0%, #2547b8 0%, transparent 60%), linear-gradient(160deg, var(--midnight), var(--midnight2) 70%);
-           color: #fff; padding: 18px 0 80px; position: relative; overflow: hidden; }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand img { width: 52px; height: 52px; border-radius: 14px; background: #fff; padding: 4px; }
-  .brand b { display: block; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 24px; line-height: 1.05; }
-  .brand i { display: block; color: var(--gold-b); font-weight: 700; font-size: 14px; }
-  .switch { display: inline-flex; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.3); border-radius: 22px; padding: 3px; }
-  .switch button { font: inherit; font-weight: 700; font-size: 14px; color: #fff; background: transparent; border: 0; border-radius: 18px; padding: 3px 14px; cursor: pointer; }
-  .switch button.on { background: #fff; color: var(--midnight); }
-  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; margin-top: 40px; position: relative; z-index: 1; }
-  .hero h1 { font-size: 52px; line-height: 1.08; margin: 0 0 14px; }
-  html[lang="ar"] .hero h1 { font-size: 44px; line-height: 1.3; }
-  .hero p.lead { font-size: 18px; color: rgba(255,255,255,.86); margin: 0 0 26px; max-width: 34em; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--aqua-b); color: var(--midnight); font-weight: 800; font-size: 19px;
-         padding: 14px 28px; border-radius: 14px; text-decoration: none; transition: transform .15s; }
-  .btn:hover { transform: translateY(-2px); }
+  /* brand bar: white, like the app */
+  .bar { background: var(--white); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--midnight); }
+  .brand img { width: 46px; height: 46px; }
+  .brand b { display: block; font-size: 24px; line-height: 1.05; }
+  .brand i { font-style: normal; color: var(--soft); font-size: 14px; }
+  .brand i strong { color: var(--ink); }
+  .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; padding: 3px; background: var(--canvas); }
+  .switch button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink); padding: 5px 14px; border-radius: 9px; cursor: pointer; }
+  .switch button.on { background: var(--cobalt); color: #fff; }
+
+  /* the cobalt strip with the yellow tab, as a jump menu */
+  .nav { background: linear-gradient(90deg, var(--midnight), var(--cobalt)); }
+  .nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .nav a { color: #fff; text-decoration: none; padding: 11px 16px; white-space: nowrap; font-size: 15px; }
+  .nav a:first-child { background: var(--yellow); color: var(--ink); }
+  .nav a:hover { background: rgba(255,255,255,.12); }
+  .nav a:first-child:hover { background: var(--yellow); }
+
+  /* hero: the app's diagonal banner */
+  .hero { position: relative; overflow: hidden; margin: 22px auto 0; border-radius: 22px; color: #fff; min-height: 430px;
+          background: linear-gradient(120deg, var(--midnight), var(--cobalt)); }
+  .hero .panel { position: absolute; inset: 0 0 0 auto; width: 48%; background: linear-gradient(135deg, var(--cobalt), var(--cobalt2));
+                 clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+  html[dir="rtl"] .hero .panel { inset: 0 auto 0 0; clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%); }
+  .stripe { position: absolute; top: -10%; height: 130%; width: 34px; background: var(--yellow); transform: skewX(-30deg); }
+  .s1 { right: 47%; } .s2 { right: -3%; }
+  html[dir="rtl"] .s1 { right: auto; left: 47%; transform: skewX(30deg); } html[dir="rtl"] .s2 { right: auto; left: -3%; transform: skewX(30deg); }
+  .glow { position: absolute; width: 380px; height: 380px; border-radius: 50%; bottom: -40px; right: 7%;
+          background: radial-gradient(circle, rgba(255,255,255,.35), rgba(255,255,255,0) 68%); }
+  html[dir="rtl"] .glow { right: auto; left: 7%; }
+  .character { position: absolute; bottom: 0; right: 6%; height: 92%; max-height: 420px; }
+  html[dir="rtl"] .character { right: auto; left: 6%; }
+  .wave { position: absolute; width: 52px; } .wave svg { width: 100%; fill: var(--yellow); display: block; }
+  .w1 { right: 37%; top: 40%; } .w2 { right: 3%; top: 34%; }
+  html[dir="rtl"] .w1 { right: auto; left: 37%; } html[dir="rtl"] .w2 { right: auto; left: 3%; }
+  .copy { position: relative; z-index: 2; max-width: 520px; padding: 44px 40px; }
+  .hello { color: var(--yellow); font-size: 18px; margin: 0 0 6px; }
+  .hero h1 { font-size: 46px; line-height: 1.15; margin: 0 0 12px; }
+  .hero h1::after { content: ""; display: block; width: 96px; height: 6px; border-radius: 6px; background: var(--yellow); margin-top: 14px; }
+  .hero p.lead { font-size: 18px; margin: 0 0 24px; color: rgba(255,255,255,.9); font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: var(--ink); text-decoration: none;
+         font-size: 20px; font-weight: 900; padding: 14px 28px; border-radius: 999px; box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+  .btn:hover { filter: brightness(1.04); transform: translateY(-1px); }
   .btn svg { width: 22px; height: 22px; }
-  .meta { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.72); }
-  /* the app picture, and on it the kind of feedback the coach gives */
-  .stage { position: relative; }
-  .shot { width: 100%; display: block; border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); }
-  .band { position: absolute; inset-inline-start: -26px; bottom: -34px; background: #fff; color: var(--ink); border-radius: 16px; padding: 14px 16px;
-          box-shadow: 0 18px 40px rgba(8,16,48,.35); width: 250px; direction: ltr; text-align: left; }
-  .band .t { font-size: 12px; color: var(--soft); font-weight: 700; }
-  .band .row { display: flex; gap: 8px; margin-top: 6px; }
-  .band .s { flex: 1; background: var(--canvas); border-radius: 10px; text-align: center; padding: 4px 0 2px; }
-  .band .s b { display: block; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 22px; line-height: 1.1; color: var(--royal); }
-  .band .s.g b { color: var(--gold); }
-  .band .s span { font-size: 10.5px; color: var(--soft); }
-  .band .fix { margin-top: 8px; font-size: 12.5px; }
-  .band .fix del { color: #c8364f; }
-  .band .fix ins { text-decoration: none; color: var(--forest); font-weight: 700; }
-  .wave { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; opacity: .22; z-index: 0; }
+  .ghost { display: inline-flex; align-items: center; gap: 8px; color: #fff; border: 2px solid rgba(255,255,255,.7); text-decoration: none;
+           padding: 11px 22px; border-radius: 999px; margin-inline-start: 8px; font-size: 16px; }
+  .meta { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.85); }
 
-  /* ---------- sections ---------- */
-  main { margin-top: -30px; position: relative; z-index: 2; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-bottom: 20px; }
-  h2 { margin: 0 0 18px; font-size: 30px; line-height: 1.2; color: var(--midnight); }
-  html[lang="ar"] h2 { font-size: 26px; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
-  .step { border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .num { width: 34px; height: 34px; border-radius: 50%; background: var(--midnight); color: var(--gold-b); display: grid; place-items: center;
-         font-family: 'Barlow Semi Condensed', sans-serif; font-size: 18px; margin-bottom: 8px; }
-  .step h3 { margin: 0 0 4px; font-size: 20px; color: var(--midnight); }
-  .step p { margin: 0; color: var(--soft); font-size: 15px; }
-  .code { display: inline-block; direction: ltr; border: 2px dashed var(--royal); color: var(--royal); font-weight: 800; padding: 0 10px; border-radius: 8px; letter-spacing: 1px; }
-  .group { font-weight: 800; color: var(--soft); font-size: 14px; margin: 4px 0 10px; }
-  .feats { display: grid; gap: 14px; margin-bottom: 18px; }
-  .feats.four { grid-template-columns: repeat(4, 1fr); }
-  .feats.three { grid-template-columns: repeat(3, 1fr); }
-  .feat { border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-  .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #e0f5f6; color: var(--aqua); }
-  .ic svg { width: 22px; height: 22px; }
-  .feat h3 { margin: 10px 0 4px; font-size: 19px; color: var(--midnight); }
-  html[lang="ar"] .feat h3 { font-size: 17px; }
-  .feat p { margin: 0; color: var(--soft); font-size: 14.5px; }
-  .gallery { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+  /* sections */
+  section { margin-top: 26px; }
+  .head { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+  .head::before { content: ""; width: 10px; height: 34px; background: var(--yellow); transform: skewX(-18deg); border-radius: 2px; }
+  .head h2 { margin: 0; font-size: 28px; color: var(--midnight); line-height: 1.2; }
+  .head span.sub { color: var(--soft); font-size: 15px; font-weight: 600; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .tile { position: relative; overflow: hidden; display: flex; gap: 16px; align-items: center; padding: 20px; border-radius: 18px;
+          border: 1px solid var(--line); background: var(--tint); }
+  .tile:nth-child(2), .tile:nth-child(3) { background: var(--ytint); }
+  .tile::after { content: ""; position: absolute; bottom: 0; inset-inline-start: 0; width: 26px; height: 26px; background: var(--yellow);
+                 clip-path: polygon(0 0, 0 100%, 100% 100%); }
+  html[dir="rtl"] .tile::after { clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+  .ic { flex: none; width: 62px; height: 62px; border-radius: 14px; background: var(--cobalt); display: grid; place-items: center;
+        box-shadow: 0 6px 14px rgba(29,63,214,.25); }
+  .ic svg { width: 32px; height: 32px; fill: #fff; }
+  .tile h3 { margin: 0 0 2px; font-size: 21px; color: var(--ink); }
+  .tile p { margin: 0; color: var(--soft); font-size: 15px; font-weight: 600; }
+
+  .course { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: center; }
+  .units { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 16px; }
+  .pill { background: var(--tint); color: var(--cobalt); border-radius: 10px; padding: 4px 12px; font-size: 14px; }
+  .pill.y { background: var(--yellow); color: var(--ink); }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; }
+  ol.steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--yellow);
+                        color: var(--ink); display: grid; place-items: center; font-weight: 900; }
+  ol.steps b { color: var(--midnight); }
+  ol.steps span.d { color: var(--soft); font-weight: 600; }
+  .shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(11,31,122,.14); display: block; }
+  .book { margin-top: 14px; background: var(--ytint); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; font-weight: 600; }
+
+  .media { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .m { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .m .ic { width: 50px; height: 50px; margin-bottom: 10px; }
+  .m .ic svg { width: 26px; height: 26px; }
+  .m h3 { margin: 0 0 4px; font-size: 20px; color: var(--midnight); }
+  .m p { margin: 0; color: var(--soft); font-size: 15px; font-weight: 600; }
+
+  .gallery { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
   .gallery figure { margin: 0; }
-  .gallery img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); }
-  .gallery figcaption { margin-top: 8px; font-weight: 700; font-size: 14.5px; }
-  .new { border-inline-start: 5px solid var(--gold-b); }
-  .tag { display: inline-block; background: #fbf1da; color: var(--gold); font-weight: 800; border-radius: 999px; padding: 2px 12px; font-size: 14px; }
-  #notes { color: var(--soft); white-space: pre-line; margin: 10px 0 0; direction: ltr; text-align: left; }
-  .warn { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: center; }
-  .ss { background: #1f63b8; color: #fff; border-radius: 6px; padding: 22px 22px 16px; font-family: 'Segoe UI', sans-serif; direction: ltr; text-align: left; }
-  .ss b { font-size: 21px; font-weight: 600; display: block; margin-bottom: 10px; }
+  .gallery .big { grid-row: span 2; }
+  .gallery figcaption { margin-top: 8px; font-size: 14.5px; color: var(--soft); }
+
+  .install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .st { background: var(--canvas); border-radius: 14px; padding: 16px; }
+  .st .n { width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt); color: #fff; display: grid; place-items: center; font-weight: 900; }
+  .st h3 { margin: 8px 0 4px; font-size: 18px; color: var(--midnight); }
+  .st p { margin: 0; color: var(--soft); font-size: 15px; font-weight: 600; }
+  .code { direction: ltr; display: inline-block; border: 2px dashed var(--cobalt); color: var(--cobalt); border-radius: 8px; padding: 0 8px; }
+
+  .new { border-inline-start: 6px solid var(--yellow); }
+  .tag { display: inline-block; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+  #notes { white-space: pre-line; color: var(--soft); margin: 10px 0 0; direction: ltr; text-align: left; font-weight: 600; }
+
+  .warn { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; align-items: center; }
+  .ss { background: #1f63b8; color: #fff; border-radius: 6px; padding: 20px; font-family: 'Segoe UI', sans-serif; direction: ltr; text-align: left; font-weight: 400; }
+  .ss b { font-size: 21px; font-weight: 600; display: block; margin-bottom: 8px; }
   .ss p { margin: 0 0 8px; font-size: 13.5px; }
-  .ss .more { text-decoration: underline; font-size: 13.5px; outline: 3px solid var(--gold-b); outline-offset: 3px; border-radius: 2px; }
-  .ss .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-  .ss .b { border: 1px solid #fff; padding: 5px 18px; font-size: 13px; }
-  .ss .b.run { outline: 3px solid var(--gold-b); outline-offset: 3px; }
-  ul.tick { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
-  ul.tick li::before { content: "✓"; color: var(--forest); font-weight: 800; margin-inline-end: 8px; }
-  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
-  .qr { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  #qr { background: #fff; padding: 10px; border-radius: 12px; border: 1px solid var(--line); }
-  .wa { display: inline-flex; align-items: center; gap: 8px; background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 12px; }
-  .short { display: inline-block; direction: ltr; font-size: 15px; font-weight: 800; color: var(--royal); background: var(--canvas); border: 1px solid var(--line);
-           border-radius: 10px; padding: 4px 12px; text-decoration: none; word-break: break-all; }
-  .copy { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 4px 12px; cursor: pointer; margin-inline-start: 8px; }
-  .other { text-align: center; color: var(--soft); font-size: 14.5px; margin: 6px 0 0; }
-  footer { text-align: center; color: var(--soft); font-size: 13.5px; padding: 14px 0 30px; }
+  .ss .more { text-decoration: underline; font-size: 13.5px; outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .ss .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .ss .b { border: 1px solid #fff; padding: 4px 16px; font-size: 13px; }
+  .ss .run { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+  .share { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: center; }
+  .link { display: inline-block; direction: ltr; background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; padding: 4px 12px;
+          font-size: 18px; text-decoration: none; color: var(--cobalt); word-break: break-all; }
+  .cp { font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 5px 12px; cursor: pointer; margin-inline-start: 6px; }
+  .wa { display: inline-flex; gap: 8px; align-items: center; background: #25d366; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 12px; }
+  .qr { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--soft); }
+  #qr { background: #fff; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+  ul.need { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+  ul.need li::before { content: "✓"; color: var(--green); margin-inline-end: 8px; font-weight: 900; }
+  .other { text-align: center; color: var(--soft); margin: 26px 0 0; }
+  footer { text-align: center; color: var(--soft); font-size: 14px; padding: 20px 0 34px; font-weight: 600; }
+
   @media (max-width: 900px) {
-    .hero, .warn, .two, .gallery { grid-template-columns: 1fr; }
-    .feats.four { grid-template-columns: repeat(2, 1fr); }
-    .feats.three, .steps { grid-template-columns: 1fr; }
-    .band { inset-inline-start: 12px; bottom: -40px; }
-    .hero { gap: 30px; }
-    header { padding-bottom: 90px; }
+    .course, .warn, .share, .gallery { grid-template-columns: 1fr; }
+    .gallery .big { grid-row: auto; }
+    .media, .install { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) {
-    .hero h1 { font-size: 38px; }
-    html[lang="ar"] .hero h1 { font-size: 32px; }
-    .feats.four { grid-template-columns: 1fr; }
-    ul.tick { grid-template-columns: 1fr; }
-    .card { padding: 20px; }
-    .band { width: 220px; }
-    .btn { font-size: 17px; padding: 13px 22px; }
+  @media (max-width: 760px) {
+    .hero { min-height: 0; border-radius: 18px; }
+    .hero .panel, .s1, .s2, .glow, .w1, .w2 { display: none; }
+    .character { position: relative; display: block; height: 240px; margin: 0 auto; right: auto; left: auto; }
+    html[dir="rtl"] .character { left: auto; }
+    .copy { padding: 26px 20px 8px; }
+    .hero h1 { font-size: 32px; }
+    .tiles, ul.need { grid-template-columns: 1fr; }
+    .ghost { margin: 10px 0 0; }
+    .brand b { font-size: 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { transform: none; } }
 </style>
 </head>
 <body>
-<header>
+<div class="bar">
   <div class="wrap">
-    <div class="top">
-      <div class="brand"><img src="emblem.png" alt=""><div><b>Perfect Talk</b><i>with Waleed Waley</i></div></div>
-      <div class="switch" role="group" aria-label="Language">
-        <button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button>
-      </div>
-    </div>
-    <div class="hero">
-      <div>
-        <h1><span class="ar">اتكلم إنجليزي بثقة، كل يوم</span><span class="en">Speak English with confidence, every day</span></h1>
-        <p class="lead"><span class="ar">اتكلم، والبرنامج يسمعك ويصحّح لك: درجة آيلتس تقريبية، أخطاءك والصح بتاعها، وإجابتك مقولة بشكل أحسن عشان تكررها. وكمان محادثة، وقراءة بصوت عالي، ودروس يومية، واختبارات.</span><span class="en">Speak, and the app listens and corrects you: an IELTS-style band, your mistakes with the right way to say them, and your own answer said better to repeat. Plus conversation, reading aloud, daily lessons and tests.</span></p>
-        <a class="btn" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/WaleedWaley-PerfectTalk-Setup.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          <span class="ar">تحميل البرنامج لويندوز</span><span class="en">Download for Windows</span>
-        </a>
-        <div class="meta" id="ver"></div>
-      </div>
-      <div class="stage">
-        <img class="shot" src="app.png?v=20261129" alt="Perfect Talk with Waleed Waley: the Home page">
-        <div class="band" aria-hidden="true">
-          <div class="t">Your feedback</div>
-          <div class="row">
-            <div class="s g"><b>6.5</b><span>Band</span></div>
-            <div class="s"><b>7</b><span>Fluency</span></div>
-            <div class="s"><b>6</b><span>Grammar</span></div>
-          </div>
-          <div class="fix"><del>I go to Luxor last year</del> → <ins>I went to Luxor last year.</ins></div>
-        </div>
-      </div>
+    <a class="brand" href="./"><img src="emblem.png" alt=""><div><b>Perfect Talk</b><i>with <strong>Waleed Waley</strong></i></div></a>
+    <div class="switch" role="group" aria-label="Language"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div>
+  </div>
+</div>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#top"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+    <a href="#practise"><span class="ar">التدريب</span><span class="en">Practise</span></a>
+    <a href="#ielts"><span class="ar">كورسات الآيلتس</span><span class="en">IELTS courses</span></a>
+    <a href="#media"><span class="ar">أفلام وراديو</span><span class="en">Films & radio</span></a>
+    <a href="#inside"><span class="ar">من جوه البرنامج</span><span class="en">Inside the app</span></a>
+    <a href="#install"><span class="ar">التسطيب</span><span class="en">Install</span></a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div class="panel"></div><div class="stripe s1"></div><div class="stripe s2"></div><div class="glow"></div>
+    <div class="wave w1"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="10" y="7" width="4" height="18" rx="2"/><rect x="18" y="2" width="4" height="28" rx="2"/><rect x="26" y="9" width="4" height="14" rx="2"/><rect x="34" y="5" width="4" height="22" rx="2"/><rect x="42" y="12" width="4" height="8" rx="2"/></svg></div><div class="wave w2"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="10" y="7" width="4" height="18" rx="2"/><rect x="18" y="2" width="4" height="28" rx="2"/><rect x="26" y="9" width="4" height="14" rx="2"/><rect x="34" y="5" width="4" height="22" rx="2"/><rect x="42" y="12" width="4" height="8" rx="2"/></svg></div>
+    <img class="character" src="character.webp" alt="">
+    <div class="copy">
+      <p class="hello"><span class="ar">اسمع. كرّر. اتكلم.</span><span class="en">Listen. Repeat. Speak.</span></p>
+      <h1><span class="ar">اتكلم إنجليزي بثقة، كل يوم</span><span class="en">Speak English with confidence, every day</span></h1>
+      <p class="lead"><span class="ar">برنامج ويندوز بيسمعك وأنت بتتكلم ويصححلك: شادوينج، مدرب كلام، محادثة، قراءة بصوت عالي، كورسات آيلتس، وأفلام وراديو تتدرب عليهم.</span><span class="en">A Windows app that listens while you speak and corrects you: shadowing, a speaking coach, conversation, reading aloud, IELTS courses, and films and radio to practise with.</span></p>
+      <a class="btn" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/WaleedWaley-PerfectTalk-Setup.exe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+        <span class="ar">نزّل البرنامج لويندوز</span><span class="en">Download for Windows</span></a>
+      <a class="ghost" href="#install"><span class="ar">إزاي أسطّبه؟</span><span class="en">How to install</span></a>
+      <div class="meta" id="ver"></div>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 60 C 60 20, 120 100, 180 60 S 300 20, 360 60 S 480 110, 540 60 S 660 10, 720 60 S 840 105, 900 60 S 1020 25, 1080 60 S 1170 90, 1200 60" fill="none" stroke="#3dd5dc" stroke-width="3"/>
-  </svg>
-</header>
 
-<main class="wrap">
-  <section class="card">
-    <h2><span class="ar">التسطيب في 3 خطوات</span><span class="en">Install in 3 steps</span></h2>
-    <div class="steps">
-      <div class="step"><div class="num">1</div>
-        <h3><span class="ar">نزّل البرنامج</span><span class="en">Download</span></h3>
-        <p><span class="ar">اضغط زرار التحميل. هينزل ملف واحد اسمه WaleedWaley-PerfectTalk-Setup.exe (حوالي 125 ميجا).</span><span class="en">Press Download. One file, WaleedWaley-PerfectTalk-Setup.exe (about 125 MB), is saved.</span></p></div>
-      <div class="step"><div class="num">2</div>
-        <h3><span class="ar">افتح الملف</span><span class="en">Open it</span></h3>
-        <p><span class="ar">افتحه من التنزيلات. لو ظهرت شاشة ويندوز الزرقا اضغط More info ثم Run anyway (الصورة تحت). مش محتاج صلاحيات Admin.</span><span class="en">Open it from Downloads. If Windows shows the blue screen, press More info, then Run anyway (picture below). No admin rights needed.</span></p></div>
-      <div class="step"><div class="num">3</div>
-        <h3><span class="ar">اعمل حسابك وابدأ</span><span class="en">Make your account</span></h3>
-        <p><span class="ar">البرنامج يفتح لوحده. اعمل حساب بأي إيميل، وفي خانة الكود اكتب <span class="code">DEMO</span>، وبعدين اختار هدفك ومستواك.</span><span class="en">The app opens by itself. Sign up with any email, type <span class="code">DEMO</span> in the code box, then choose your goal and level.</span></p></div>
+  <section id="practise">
+    <div class="head"><h2><span class="ar">اتدرّب دلوقتي</span><span class="en">Practise now</span></h2>
+      <span class="sub"><span class="ar">طلاقة ودقة وثقة في الكلام</span><span class="en">Fluency, accuracy and confidence</span></span></div>
+    <div class="tiles">
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a7 7 0 0 1 14 0h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9Z"/></svg></div>
+        <div><h3><span class="ar">استماع وشادوينج</span><span class="en">Listening & Shadowing</span></h3>
+        <p><span class="ar">أي صوت أو فيلم بيتكتب جمل. اسمع كل جملة وقولها مع المتكلم، والبرنامج يعلّم على كل كلمة.</span><span class="en">Any audio or film becomes sentences. Say each one with the speaker; every word is marked.</span></p></div></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm6-3a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.1a6 6 0 0 0 5-5.9Z"/></svg></div>
+        <div><h3><span class="ar">مدرب الكلام</span><span class="en">Speaking coach</span></h3>
+        <p><span class="ar">جاوب على أسئلة موضوع اليوم وخد تقييم فوري: النطق، القواعد، الكلمات، وإجابة أحسن.</span><span class="en">Answer today's topic and get instant feedback: pronunciation, grammar, words and a better answer.</span></p></div></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 2 .8A3 3 0 0 1 14 5h6a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></div>
+        <div><h3><span class="ar">القراءة بصوت عالي</span><span class="en">Reading aloud</span></h3>
+        <p><span class="ar">اقرا نص على مستواك، والبرنامج يقولك أنهي كلمة محتاجة تتظبط وإيقاعك عامل إزاي.</span><span class="en">Read a passage at your level and see which words to fix and how your rhythm sounds.</span></p></div></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm16 4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2h7a3 3 0 0 0 3-3V8h1Z"/></svg></div>
+        <div><h3><span class="ar">المحادثة</span><span class="en">Conversation</span></h3>
+        <p><span class="ar">اتكلم مع شريك بيرد عليك بصوته في مواقف حقيقية، وفي الآخر تاخد ملخص بأخطائك.</span><span class="en">Talk with a partner who answers aloud in real situations, then get a summary of your mistakes.</span></p></div></div>
     </div>
   </section>
 
-  <section class="card">
-    <h2><span class="ar">هتتدرّب على إيه؟</span><span class="en">What you can practise</span></h2>
-    <div class="group"><span class="ar">اتدرّب</span><span class="en">Practise</span></div>
-    <div class="feats four">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div>
-        <h3><span class="ar">الاستماع والترديد</span><span class="en">Listening &amp; shadowing</span></h3>
-        <p><span class="ar">اسمع صوت حقيقي جملة جملة وكرره، والبرنامج يعلّم على كل كلمة.</span><span class="en">Hear real audio sentence by sentence, repeat it, and see every word marked.</span></p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-        <h3><span class="ar">مدرّب الكلام</span><span class="en">Speaking coach</span></h3>
-        <p><span class="ar">أسئلة زي الآيلتس في أي موضوع، كلمات وتعبيرات مفيدة، ودرجة وتصحيح لكل إجابة.</span><span class="en">IELTS-style questions on any topic, useful language, and a band with corrections for every answer.</span></p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div>
-        <h3><span class="ar">المحادثة</span><span class="en">Conversation</span></h3>
-        <p><span class="ar">محادثة حقيقية بالدور: البرنامج يتكلم، انت ترد، وهو يصحّح لك بهدوء.</span><span class="en">A real take-turns conversation: the app speaks, you answer, it corrects you gently.</span></p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg></div>
-        <h3><span class="ar">القراءة بصوت عالي</span><span class="en">Reading aloud</span></h3>
-        <p><span class="ar">اقرأ قطعة، وشوف قلت إيه صح، ودرّب الكلمات اللي فاتتك.</span><span class="en">Read a passage, see what went well, and drill the words you missed.</span></p></div>
-    </div>
-    <div class="group"><span class="ar">اتعلّم واختبر نفسك</span><span class="en">Learn and test</span></div>
-    <div class="feats four">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11 6 5M12 11l6-6M6 5v4M6 5h4M18 5v4M18 5h-4"/></svg></div>
-        <h3><span class="ar">دروس يومية</span><span class="en">Daily lessons</span></h3>
-        <p><span class="ar">9 مسارات (محادثة، شغل، مقابلات، آيلتس، سفر...) ودرس يومي من 4 خطوات، وتحدّي 30 يوم.</span><span class="en">9 paths (conversation, work, interviews, IELTS, travel…), a daily 4-step lesson and a 30-day challenge.</span></p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg></div>
-        <h3><span class="ar">اختبارات بتقارير</span><span class="en">Tests with reports</span></h3>
-        <p><span class="ar">اختبار مستوى ومقابلة شغل تجريبية، وتقرير مفصّل لكل واحد.</span><span class="en">A level test and a mock job interview, each with a full report.</span></p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/></svg></div>
-        <h3><span class="ar">قسم الآيلتس</span><span class="en">IELTS section</span></h3>
-        <p><span class="ar">محادثة بالأجزاء مع ممتحن تختار لهجته، واختبار كامل، وكتابة Task 1 و 2، وكلمات المواضيع، ونصايح ونتايجك.</span><span class="en">Speaking by part with an examiner whose accent you choose, a full mock, Writing Task 1 and 2, theme vocabulary, tips and your bands.</span></p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></div>
-        <h3><span class="ar">كلمات وكويزات</span><span class="en">Words &amp; quizzes</span></h3>
-        <p><span class="ar">بنك كلماتك ببطاقات ومراجعة على فترات، وكويزات قواعد ومفردات آيلتس وتعبيرات واستماع.</span><span class="en">Your word bank with flashcards and spaced review, plus grammar, IELTS vocabulary, idioms and listening quizzes.</span></p></div>
+  <section id="ielts">
+    <div class="head"><h2><span class="ar">كورسات الآيلتس: المفردات والقواعد</span><span class="en">IELTS courses: vocabulary and grammar</span></h2></div>
+    <div class="card course">
+      <div>
+        <div class="units"><span class="pill y"><span class="ar">25 وحدة مفردات</span><span class="en">25 vocabulary units</span></span><span class="pill y"><span class="ar">25 وحدة قواعد</span><span class="en">25 grammar units</span></span><span class="pill">A2 – C1</span></div>
+        <ol class="steps">
+          <li><div><b><span class="ar">اتعلم</span><span class="en">Learn</span></b> · <span class="d"><span class="ar">كروت كلمات بالمعنى والأمثلة والكلمات اللي بتيجي معاها، أو القاعدة بشكلها وأمثلتها والغلطة الشائعة.</span><span class="en">word cards with meaning, examples and collocations, or the rule with its form, examples and the common mistake.</span></span></div></li>
+          <li><div><b><span class="ar">شادوينج</span><span class="en">Shadow</span></b> · <span class="d"><span class="ar">اسمع وكرّر بالعدد واللكنة اللي تختارهم، وخد درجة.</span><span class="en">listen and repeat with the count and accent you choose, and get a score.</span></span></div></li>
+          <li><div><b><span class="ar">اكتب جمل</span><span class="en">Make sentences</span></b> · <span class="d"><span class="ar">جملتك بتتصحح وتشوف نسخة أحسن.</span><span class="en">your own sentences are corrected, with a better version.</span></span></div></li>
+          <li><div><b><span class="ar">اختبار</span><span class="en">Quiz</span></b> · <span class="d"><span class="ar">8 أسئلة، وأحسن درجة بتتحفظ.</span><span class="en">8 questions; your best score is kept.</span></span></div></li>
+          <li><div><b><span class="ar">مهمة آيلتس</span><span class="en">IELTS task</span></b> · <span class="d"><span class="ar">سؤال محادثة أو كتابة بنفس الكلمات أو القاعدة.</span><span class="en">a speaking or writing question that needs the same words or grammar.</span></span></div></li>
+        </ol>
+        <p class="book">📘 <span class="ar">عندك كتاب؟ اختار ملفك وذاكر منه: الملف بيفضل على جهازك بس.</span><span class="en">Have your own course book? Choose its file and study from it: it stays on your computer.</span></p>
+      </div>
+      <img class="shot" src="shot-course.jpg" alt="Vocabulary unit in Perfect Talk" loading="lazy">
     </div>
   </section>
 
-  <section class="card">
-    <h2><span class="ar">من جوه البرنامج</span><span class="en">A look inside</span></h2>
+  <section id="media">
+    <div class="head"><h2><span class="ar">أفلام وراديو ويوتيوب</span><span class="en">Films, radio and YouTube</span></h2></div>
+    <div class="media">
+      <div class="m"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm6 3v6l5-3-5-3Z"/></svg></div>
+        <h3><span class="ar">أفلام كاملة مجانية</span><span class="en">Free full films</span></h3>
+        <p><span class="ar">آلاف الأفلام الكلاسيك اللي ملكية عامة: اتفرج عليها، أو نزّلها واعمل عليها شادوينج جملة جملة. أو افتح فيلم من جهازك.</span><span class="en">Thousands of public-domain classics: watch, or download one and shadow it sentence by sentence. Or open a film from your computer.</span></p></div>
+      <div class="m"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm1-2 10-3 .6 1.9L10.3 7H6V6Zm2 6a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm6 1v1h4v-1h-4Zm0 2v1h4v-1h-4Z"/></svg></div>
+        <h3><span class="ar">راديو أمريكي وكندي</span><span class="en">American and Canadian radio</span></h3>
+        <p><span class="ar">مئات محطات الكلام والأخبار. اسمع لايف، وسجّل 40 ثانية واعمل عليهم شادوينج.</span><span class="en">Hundreds of talk and news stations. Listen live, record 40 seconds and shadow them.</span></p></div>
+      <div class="m"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></div>
+        <h3><span class="ar">يوتيوب وقنوات مقترحة</span><span class="en">YouTube and recommended channels</span></h3>
+        <p><span class="ar">الزق أي لينك واتفرج، واختار من قنوات للنطق والاستماع والآيلتس، ومواقع أفلام مجانية تانية.</span><span class="en">Paste any link to watch, pick channels for accent, listening and IELTS, and other free film services.</span></p></div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="head"><h2><span class="ar">من جوه البرنامج</span><span class="en">Inside the app</span></h2></div>
     <div class="gallery">
-      <figure><img src="shot-coach.png?v=20261129" alt="Speaking coach" loading="lazy">
-        <figcaption><span class="ar">مدرّب الكلام: الأسئلة، والميكروفون، والكلمات المفيدة للموضوع</span><span class="en">Speaking coach: the questions, the microphone and useful language for the topic</span></figcaption></figure>
-      <figure><img src="shot-quiz.png?v=20261129" alt="Your goal" loading="lazy">
-        <figcaption><span class="ar">أول مرة: اختار هدفك ومستواك ووقتك، والبرنامج يعمل لك خطة اليوم</span><span class="en">The first time: choose your goal, level and time, and the app plans your day</span></figcaption></figure>
+      <figure class="big"><img class="shot" src="shot-home.jpg" alt="Perfect Talk home page" loading="lazy">
+        <figcaption><span class="ar">الرئيسية: موضوع اليوم، هدفك، خطة اليوم، دقتك وتدريب الأسبوع.</span><span class="en">Home: today's topic, your goal, today's plan, your accuracy and the week's practice.</span></figcaption></figure>
+      <figure><img class="shot" src="shot-films.jpg" alt="Free films" loading="lazy">
+        <figcaption><span class="ar">أفلام مجانية تتفرج عليها أو تعمل عليها شادوينج.</span><span class="en">Free films to watch or shadow.</span></figcaption></figure>
+      <figure><img class="shot" src="shot-grammar.jpg" alt="Grammar unit" loading="lazy">
+        <figcaption><span class="ar">وحدة قواعد: القاعدة، الشكل، الأمثلة والغلطة الشائعة.</span><span class="en">A grammar unit: the rule, its form, examples and the common mistake.</span></figcaption></figure>
     </div>
   </section>
 
@@ -233,10 +278,22 @@
     <p id="notes"></p>
   </section>
 
+  <section id="install" class="card">
+    <div class="head"><h2><span class="ar">التسطيب في 3 خطوات</span><span class="en">Install in 3 steps</span></h2></div>
+    <div class="install">
+      <div class="st"><div class="n">1</div><h3><span class="ar">نزّل</span><span class="en">Download</span></h3>
+        <p><span class="ar">اضغط زرار التحميل. هينزل ملف واحد (حوالي 125 ميجا).</span><span class="en">Press Download. One file is saved (about 125 MB).</span></p></div>
+      <div class="st"><div class="n">2</div><h3><span class="ar">افتح الملف</span><span class="en">Open it</span></h3>
+        <p><span class="ar">افتحه من التنزيلات. لو ظهرت شاشة ويندوز الزرقا: More info ثم Run anyway. مش محتاج صلاحيات Admin.</span><span class="en">Open it from Downloads. If Windows shows the blue screen: More info, then Run anyway. No admin rights needed.</span></p></div>
+      <div class="st"><div class="n">3</div><h3><span class="ar">اعمل حسابك</span><span class="en">Create your account</span></h3>
+        <p><span class="ar">البرنامج يفتح لوحده. اعمل حساب بإيميلك، وفي خانة الكود اكتب <span class="code">DEMO</span> لتجربة 14 يوم.</span><span class="en">The app opens by itself. Create an account with your email, and type <span class="code">DEMO</span> in the code box for a 14-day trial.</span></p></div>
+    </div>
+  </section>
+
   <section class="card warn">
     <div>
-      <h2><span class="ar">لو ويندوز قال "Windows protected your PC"</span><span class="en">If Windows says "Windows protected your PC"</span></h2>
-      <p><span class="ar">دي رسالة عادية لأي برنامج جديد مش موقّع من شركة كبيرة. البرنامج آمن: بيتسطب في حسابك أنت بس، ومش بيطلب صلاحيات.</span><span class="en">This is normal for a new program that is not signed by a big company. The app is safe: it installs for your Windows user only and asks for no admin rights.</span></p>
+      <div class="head"><h2><span class="ar">لو ويندوز قال <bdi>"Windows protected your PC"</bdi></span><span class="en">If Windows says "Windows protected your PC"</span></h2></div>
+      <p><span class="ar">دي رسالة عادية لأي برنامج جديد. البرنامج آمن: بيتسطب في حسابك أنت بس، ومش بيطلب صلاحيات.</span><span class="en">This is normal for a new program. The app is safe: it installs for your Windows user only and asks for no admin rights.</span></p>
       <p><b><span class="ar">اضغط More info ← ثم Run anyway</span><span class="en">Press More info → then Run anyway</span></b></p>
     </div>
     <div class="ss" aria-hidden="true">
@@ -249,25 +306,26 @@
   </section>
 
   <section class="card">
-    <h2><span class="ar">محتاج إيه؟</span><span class="en">What you need</span></h2>
-    <ul class="tick">
+    <div class="head"><h2><span class="ar">محتاج إيه؟</span><span class="en">What you need</span></h2></div>
+    <ul class="need">
       <li><span class="ar">ويندوز 10 أو 11</span><span class="en">Windows 10 or 11</span></li>
-      <li><span class="ar">ميكروفون (سماعة بميكروفون أحسن)</span><span class="en">A microphone (a headset is best)</span></li>
-      <li><span class="ar">إنترنت أثناء التدريب</span><span class="en">Internet while you practise</span></li>
-      <li><span class="ar">أي إيميل لحسابك</span><span class="en">Any email for your account</span></li>
-      <li><span class="ar">ذكاء اصطناعي مجاني جاهز جوه البرنامج، من غير ما توصّل أي حاجة</span><span class="en">A free AI ready inside the app: nothing to connect</span></li>
-      <li><span class="ar">بيشتغل جنب برنامج المعلم من غير مشاكل</span><span class="en">Works side by side with the teachers' app</span></li>
+      <li><span class="ar">مايك (مايك اللابتوب أو سماعة)</span><span class="en">A microphone (the laptop's or a headset)</span></li>
+      <li><span class="ar">إنترنت للذكاء الاصطناعي والأفلام والراديو</span><span class="en">Internet for the AI, films and radio</span></li>
+      <li><span class="ar">الذكاء الاصطناعي مجاني جوه البرنامج</span><span class="en">The AI is free and built in</span></li>
+      <li><span class="ar">Microsoft Edge (موجود في ويندوز)</span><span class="en">Microsoft Edge (comes with Windows)</span></li>
       <li><span class="ar">التحديثات بتنزل لوحدها من جوه البرنامج</span><span class="en">Updates come by themselves inside the app</span></li>
     </ul>
   </section>
 
-  <section class="card two">
+  <section class="card share">
     <div>
-      <h2><span class="ar">ابعته لصاحبك</span><span class="en">Send it to a friend</span></h2>
-      <p><span class="ar">ابعت لينك الصفحة دي، أو خليه يصوّر الكود بالموبايل. اللينك ثابت وبينزّل آخر نسخة دايمًا.</span><span class="en">Send this page's link, or let them scan the code. The link never changes and always gives the newest version.</span></p>
-      <p><a class="short" id="short" href="https://waleedwaley2.github.io/teachers-assistant-updates/perfect-talk/">waleedwaley2.github.io/teachers-assistant-updates/perfect-talk</a><button class="copy" id="copy" type="button"><span class="ar">نسخ</span><span class="en">Copy</span></button></p>
-      <h2 style="margin-top:24px"><span class="ar">الدعم</span><span class="en">Support</span></h2>
-      <p><span class="ar">من جوه البرنامج: من قايمة اسمك اختار "تواصل معنا". أو كلّمنا على واتساب:</span><span class="en">Inside the app: choose "Contact us" from your name menu. Or message us on WhatsApp:</span></p>
+      <div class="head"><h2><span class="ar">ابعته لصاحبك</span><span class="en">Send it to a friend</span></h2></div>
+      <p><span class="ar">لينك الصفحة دي ثابت وبينزّل آخر نسخة دايمًا:</span><span class="en">This page's link never changes and always gives the newest version:</span></p>
+      <p><a class="link" id="short" href="https://tinyurl.com/perfect-talk-app">tinyurl.com/perfect-talk-app</a><button class="cp" data-copy="page" type="button"><span class="ar">نسخ</span><span class="en">Copy</span></button></p>
+      <p><span class="ar">أو لينك التحميل المباشر:</span><span class="en">Or the direct download link:</span><br>
+        <a class="link" id="direct" href="https://tinyurl.com/perfect-talk-setup">tinyurl.com/perfect-talk-setup</a><button class="cp" data-copy="direct" type="button"><span class="ar">نسخ</span><span class="en">Copy</span></button></p>
+      <div class="head" style="margin-top:20px"><h2><span class="ar">الدعم</span><span class="en">Support</span></h2></div>
+      <p><span class="ar">من جوه البرنامج: من قايمة صورتك اختار "تواصل معنا". أو كلّمنا على واتساب:</span><span class="en">Inside the app: choose "Contact us" from your photo menu. Or message us on WhatsApp:</span></p>
       <a class="wa" href="https://wa.me/966531342318" target="_blank" rel="noopener">WhatsApp · <span class="ar">وليد والي</span><span class="en">Waleed Waley</span></a>
     </div>
     <div class="qr"><div id="qr"></div><span class="ar">صوّر الكود للتحميل</span><span class="en">Scan to download</span></div>
@@ -282,7 +340,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
   (function () {
-    var PAGE = 'https://waleedwaley2.github.io/teachers-assistant-updates/perfect-talk/';
+    var PAGE = 'https://tinyurl.com/perfect-talk-app';
+    var DIRECT = 'https://tinyurl.com/perfect-talk-setup';
     var html = document.documentElement, info = null;
     var buttons = document.querySelectorAll('.switch button');
     function ver() {
@@ -297,8 +356,10 @@
       ver();
     }
     buttons.forEach(function (b) { b.onclick = function () { set(b.getAttribute('data-l')); }; });
-    document.getElementById('copy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(PAGE); };
-    try { new QRCode(document.getElementById('qr'), { text: PAGE, width: 170, height: 170, colorDark: '#0e1b4d' }); } catch (e) {}
+    document.querySelectorAll('.cp').forEach(function (b) {
+      b.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-copy') === 'direct' ? DIRECT : PAGE); };
+    });
+    try { new QRCode(document.getElementById('qr'), { text: PAGE, width: 170, height: 170, colorDark: '#0B1F7A' }); } catch (e) {}
     fetch('https://api.github.com/repos/waleedwaley2/teachers-assistant-updates/releases/latest')
       .then(function (r) { return r.json(); })
       .then(function (j) {
@@ -311,7 +372,7 @@
         if (parts.length > 2) { var own = ''; for (var i = 1; i < parts.length - 1; i += 2) if (parts[i].toLowerCase() === 'perfect talk') own = parts[i + 1].trim(); body = own; }
         if (body) {
           document.getElementById('newv').textContent = info.v;
-          document.getElementById('notes').textContent = body.split(/(?<=\.)\s+/).join('\n• ').replace(/^/, '• ');
+          document.getElementById('notes').textContent = '• ' + body.split(/;\s+|(?<=\.)\s+/).join('\n• ');
           document.getElementById('whatsnew').hidden = false;
         }
       })
