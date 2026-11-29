@@ -24,6 +24,10 @@
   html[lang="en"] body { font-family: 'Segoe UI', 'Cairo', sans-serif; }
   header { background: linear-gradient(120deg, var(--blue), var(--blue2)); color: #fff; padding: 16px 0 64px; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .top .right { display: flex; align-items: center; gap: 10px; }
+  .dl { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--blue); text-decoration: none; font-weight: 800; font-size: 15px; padding: 8px 16px; border-radius: 12px; white-space: nowrap; }
+  .dlrow { text-align: center; margin-top: 18px; }
+  .dlrow .btn { background: var(--blue); color: #fff; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
   .brand img { width: 40px; height: 40px; border-radius: 10px; background: #fff; padding: 4px; }
   .switch { display: inline-flex; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.45); border-radius: 22px; padding: 3px; }
@@ -96,8 +100,11 @@
   <div class="wrap">
     <div class="top">
       <div class="brand"><img src="icon.png" alt=""><span class="ar">مساعد المعلم – معارف</span><span class="en">Maarif Teachers' Assistant</span></div>
-      <div class="switch" role="group" aria-label="Language">
-        <button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button>
+      <div class="right">
+        <a class="dl" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/TeachersAssistant-Setup.exe">⬇ <span class="ar">نزّل الآن</span><span class="en">Download now</span></a>
+        <div class="switch" role="group" aria-label="Language">
+          <button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button>
+        </div>
       </div>
     </div>
     <div class="hero">
@@ -105,7 +112,7 @@
         <h1><span class="ar">شغل الأسبوع كله في برنامج واحد</span><span class="en">The whole week's admin in one app</span></h1>
         <p><span class="ar">خطط الأسبوع في SharePoint، الواجبات والتقييمات في Schoology، الحضور، رسائل أولياء الأمور على واتساب والإيميل، والمواد التعليمية — وكل حاجة بتتأكد منها وتتسجل بالإثبات.</span><span class="en">Weekly plans in SharePoint, assessments and assignments in Schoology, attendance, parent messages by WhatsApp and email, and teaching materials — every action checked and kept with proof.</span></p>
         <a class="btn" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/TeachersAssistant-Setup.exe">
-          ⬇ <span class="ar">تحميل البرنامج لويندوز</span><span class="en">Download for Windows</span>
+          ⬇ <span class="ar">نزّل الآن – لويندوز</span><span class="en">Download now – for Windows</span>
         </a>
         <div class="meta" id="ver"></div>
       </div>
@@ -128,6 +135,7 @@
         <h3><span class="ar">ادخل واشتغل</span><span class="en">Sign in and start</span></h3>
         <p><span class="ar">البرنامج يفتح لوحده. اكتب إيميل معارف بتاعك، وفي خانة الكود اكتب <span class="code">DEMO</span> وخلاص.</span><span class="en">The app opens by itself. Type your Maarif email, and in the code box type <span class="code">DEMO</span>. That's it.</span></p></div>
     </div>
+    <div class="dlrow"><a class="btn" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/TeachersAssistant-Setup.exe">⬇ <span class="ar">نزّل الآن</span><span class="en">Download now</span></a></div>
     <p class="clean">♻️ <span class="ar">الزرار دايمًا بينزّل آخر نسخة. ولو عندك نسخة قديمة، البرنامج وهو بيتسطب بيقفلها ويمسحها هي وملفات التسطيب القديمة اللي في التنزيلات، وبعدين يسطب الجديدة ويتأكد إنها شغالة قبل ما يفتحها. بياناتك وملفاتك ودخولك بيفضلوا زي ما هم.</span><span class="en">The button always downloads the newest version. If an old version is on the computer, the installer closes it and removes it and the old installer files in Downloads, then installs the new one and checks that it works before opening it. Your data, files and sign-ins stay as they are.</span></p>
   </section>
 

@@ -28,7 +28,13 @@
   :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
 
   /* brand bar: white, like the app */
-  .bar { background: var(--white); border-bottom: 1px solid var(--line); }
+  .bar { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .bar .right { display: flex; align-items: center; gap: 10px; }
+  .dl { display: inline-flex; align-items: center; gap: 8px; background: var(--yellow); color: var(--ink); text-decoration: none; font-weight: 800; font-size: 15px; padding: 9px 16px; border-radius: 12px; white-space: nowrap; }
+  .dl svg { width: 18px; height: 18px; }
+  .dl:hover { filter: brightness(1.04); }
+  .dlrow { text-align: center; margin-top: 22px; }
+  @media (max-width: 520px) { .dl { font-size: 14px; padding: 8px 12px; } .bar .brand div { display: none; } .switch button { padding: 5px 9px; font-size: 13px; } .bar .right { gap: 6px; } }
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--midnight); }
   .brand img { width: 46px; height: 46px; }
@@ -178,7 +184,10 @@
 <div class="bar">
   <div class="wrap">
     <a class="brand" href="./"><img src="emblem.png" alt=""><div><b>Perfect Talk</b><i>with <strong>Waleed Waley</strong></i></div></a>
-    <div class="switch" role="group" aria-label="Language"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div>
+    <div class="right">
+      <a class="dl" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/WaleedWaley-PerfectTalk-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg><span class="ar">نزّل الآن</span><span class="en">Download now</span></a>
+      <div class="switch" role="group" aria-label="Language"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">English</button></div>
+    </div>
   </div>
 </div>
 <nav class="nav" aria-label="Sections">
@@ -203,7 +212,7 @@
       <p class="lead"><span class="ar">برنامج ويندوز بيسمعك وأنت بتتكلم ويصححلك: شادوينج، مدرب كلام، محادثة، قراءة بصوت عالي، كورسات آيلتس، وأفلام وراديو تتدرب عليهم.</span><span class="en">A Windows app that listens while you speak and corrects you: shadowing, a speaking coach, conversation, reading aloud, IELTS courses, and films and radio to practise with.</span></p>
       <a class="btn" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/WaleedWaley-PerfectTalk-Setup.exe">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
-        <span class="ar">نزّل البرنامج لويندوز</span><span class="en">Download for Windows</span></a>
+        <span class="ar">نزّل الآن – مجانًا لويندوز</span><span class="en">Download now – free for Windows</span></a>
       <a class="ghost" href="#install"><span class="ar">إزاي أسطّبه؟</span><span class="en">How to install</span></a>
       <div class="meta" id="ver"></div>
     </div>
@@ -288,6 +297,7 @@
       <div class="st"><div class="n">3</div><h3><span class="ar">اعمل حسابك</span><span class="en">Create your account</span></h3>
         <p><span class="ar">البرنامج يفتح لوحده. اعمل حساب بإيميلك، وفي خانة الكود اكتب <span class="code">DEMO</span> لتجربة 14 يوم.</span><span class="en">The app opens by itself. Create an account with your email, and type <span class="code">DEMO</span> in the code box for a 14-day trial.</span></p></div>
     </div>
+    <div class="dlrow"><a class="btn" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/WaleedWaley-PerfectTalk-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg><span class="ar">نزّل الآن</span><span class="en">Download now</span></a></div>
   </section>
 
   <section class="card warn">
