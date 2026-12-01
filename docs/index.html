@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maarif Teachers' Assistant App · مساعد المعلم – معارف</title>
-<meta name="description" content="مساعد المعلم – معارف · Maarif Teachers' Assistant: weekly plans, Schoology, attendance, parent messages and teaching materials in one Windows app.">
+<title>Teachers' Assistant App · مساعد المعلم</title>
+<meta name="description" content="مساعد المعلم · Teachers' Assistant: weekly plans, Schoology, attendance, parent messages and teaching materials in one Windows app.">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --blue: #3b5bdb; --blue2: #6d5bd0; --ink: #1e2a4a; --soft: #5b6785; --bg: #f3f6fd; --card: #ffffff;
-    --line: #e3e8f4; --green: #15803d;
+    --line: #e3e8f4; --green: #15803d; --tmenu: #eef2ff; --tink: #2f49b8; --tmark: #6d5bd0;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; }
@@ -40,8 +40,10 @@
   .btn { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--blue); font-weight: 800; font-size: 20px;
          padding: 14px 30px; border-radius: 14px; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
   .btn:hover { transform: translateY(-1px); }
+  .more { display: inline-block; color: #fff; border: 2px solid rgba(255,255,255,.7); border-radius: 14px; padding: 10px 20px; margin: 10px 8px 0; text-decoration: none; font-weight: 700; }
+  .ss .more { border: 0; padding: 0; margin: 0; font-weight: 400; display: inline; }
   .meta { margin-top: 10px; font-size: 14px; opacity: .92; }
-  .shot { width: 100%; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.28); border: 4px solid rgba(255,255,255,.5); }
+  .shot { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.28); border: 4px solid rgba(255,255,255,.5); }
   main { margin-top: -36px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; margin-bottom: 22px;
           box-shadow: 0 6px 20px rgba(30,42,74,.05); }
@@ -87,6 +89,34 @@
   .new { border-inline-start: 5px solid var(--green); }
   .new .tag { display: inline-block; background: #dcfce7; color: var(--green); font-weight: 800; border-radius: 999px; padding: 2px 12px; font-size: 14px; }
   #notes { color: var(--soft); white-space: pre-line; margin: 10px 0 0; direction: ltr; text-align: left; }
+  .tlead { margin: -8px 0 14px; color: var(--soft); }
+  /* every page explained */
+  .tmenu { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .tmenu a { background: var(--tmenu); color: var(--tink); border: 1px solid var(--line); text-decoration: none; border-radius: 999px; padding: 4px 13px; font-size: 14px; font-weight: 700; }
+  .tmenu a:hover { border-color: currentColor; }
+  .tgroup { margin: 26px 0 10px; font-size: 22px; color: var(--tink); display: flex; align-items: center; gap: 10px; }
+  .tgroup::before { content: ""; width: 9px; height: 24px; border-radius: 3px; background: var(--tmark); }
+  .tlist { display: grid; gap: 16px; }
+  .tp { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 22px; align-items: center; scroll-margin-top: 90px; }
+  .tp.nopic { grid-template-columns: 1fr; }
+  .tp:nth-child(even) .tt { order: 2; }
+  .tp.nopic .tt { order: 0; }
+  .tp h4 { margin: 0 0 4px; font-size: 20px; color: var(--tink); }
+  .tp p { margin: 0 0 8px; font-weight: 700; }
+  .tp ul { margin: 0; padding-inline-start: 20px; color: var(--soft); font-weight: 600; font-size: 15px; display: grid; gap: 5px; }
+  .tp:nth-child(even) .ti { order: 1; }
+  .tp:nth-child(even) { grid-template-columns: 1.5fr 1fr; }
+  .tp.nopic:nth-child(even) { grid-template-columns: 1fr; }
+  .ti { display: grid; gap: 12px; min-width: 0; }
+  .tshot { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(20,30,80,.12); cursor: zoom-in; }
+  img.ar.tshot { display: block; }
+  html[lang="en"] img.ar.tshot { display: none; }
+  img.en.tshot { display: none; }
+  html[lang="en"] img.en.tshot { display: block; }
+  dialog.zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
+  dialog.zoom img { max-width: 96vw; max-height: 94vh; border-radius: 12px; display: block; cursor: zoom-out; }
+  dialog.zoom::backdrop { background: rgba(8,14,40,.8); }
+  @media (max-width: 820px) { .tp, .tp:nth-child(even) { grid-template-columns: minmax(0, 1fr); padding: 16px; } .tp:nth-child(even) .tt { order: 0; } }
   @media (max-width: 820px) {
     .hero, .warn, .two { grid-template-columns: 1fr; }
     .steps, .feats, .gallery { grid-template-columns: 1fr; }
@@ -99,7 +129,7 @@
 <header>
   <div class="wrap">
     <div class="top">
-      <div class="brand"><img src="icon.png" alt=""><span class="ar">مساعد المعلم – معارف</span><span class="en">Maarif Teachers' Assistant</span></div>
+      <div class="brand"><img src="icon.png" alt=""><span class="ar">مساعد المعلم</span><span class="en">Teachers' Assistant</span></div>
       <div class="right">
         <a class="dl" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/TeachersAssistant-Setup.exe">⬇ <span class="ar">نزّل الآن</span><span class="en">Download now</span></a>
         <div class="switch" role="group" aria-label="Language">
@@ -114,9 +144,10 @@
         <a class="btn" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/TeachersAssistant-Setup.exe">
           ⬇ <span class="ar">نزّل الآن – لويندوز</span><span class="en">Download now – for Windows</span>
         </a>
+        <a class="more" href="#pages"><span class="ar">شوف كل الصفحات</span><span class="en">See every page</span></a>
         <div class="meta" id="ver"></div>
       </div>
-      <img class="shot" src="app.png?v=20261127" alt="Maarif Teachers' Assistant App">
+      <div><img class="ar shot" src="shots/ar/ta_today_0.webp" width="1200" height="717" alt="مساعد المعلم"><img class="en shot" src="shots/en/ta_today_0.webp" width="1200" height="717" alt="Teachers' Assistant App"></div>
     </div>
   </div>
 </header>
@@ -133,20 +164,10 @@
         <p><span class="ar">افتحه من التنزيلات (لو عندك نسخة قديمة مش محتاج تمسحها). لو ظهرت شاشة ويندوز الزرقا اضغط More info ثم Run anyway (الصورة تحت). مش محتاج صلاحيات Admin.</span><span class="en">Open it from Downloads (no need to remove an old version first). If Windows shows the blue screen, press More info, then Run anyway (picture below). No admin rights needed.</span></p></div>
       <div class="step"><div class="num">3</div>
         <h3><span class="ar">ادخل واشتغل</span><span class="en">Sign in and start</span></h3>
-        <p><span class="ar">البرنامج يفتح لوحده. اكتب إيميل معارف بتاعك، وفي خانة الكود اكتب <span class="code">DEMO</span> وخلاص.</span><span class="en">The app opens by itself. Type your Maarif email, and in the code box type <span class="code">DEMO</span>. That's it.</span></p></div>
+        <p><span class="ar">البرنامج يفتح لوحده. اكتب إيميلك واعمل حسابك. مجاني للأبد، من غير اشتراك ولا كود.</span><span class="en">The app opens by itself. Type your email and make your account. Free forever: no subscription and no code.</span></p></div>
     </div>
     <div class="dlrow"><a class="btn" href="https://github.com/waleedwaley2/teachers-assistant-updates/releases/latest/download/TeachersAssistant-Setup.exe">⬇ <span class="ar">نزّل الآن</span><span class="en">Download now</span></a></div>
     <p class="clean">♻️ <span class="ar">الزرار دايمًا بينزّل آخر نسخة. ولو عندك نسخة قديمة، البرنامج وهو بيتسطب بيقفلها ويمسحها هي وملفات التسطيب القديمة اللي في التنزيلات، وبعدين يسطب الجديدة ويتأكد إنها شغالة قبل ما يفتحها. بياناتك وملفاتك ودخولك بيفضلوا زي ما هم.</span><span class="en">The button always downloads the newest version. If an old version is on the computer, the installer closes it and removes it and the old installer files in Downloads, then installs the new one and checks that it works before opening it. Your data, files and sign-ins stay as they are.</span></p>
-  </section>
-
-  <section class="card">
-    <h2><span class="ar">شكل البرنامج</span><span class="en">A look inside</span></h2>
-    <div class="gallery">
-      <figure><img src="shot-publish.png?v=20261127" alt="Publish the week" loading="lazy">
-        <figcaption><span class="ar">نشر الأسبوع: خطط SharePoint و Schoology و Chalk والرسائل مرة واحدة</span><span class="en">Publish the week: SharePoint plans, Schoology, Chalk and messages in one go</span></figcaption></figure>
-      <figure><img src="shot-studio.png?v=20261127" alt="Materials Studio" loading="lazy">
-        <figcaption><span class="ar">استوديو المواد: خطط، عروض، أوراق عمل، اختبارات وألعاب من كتابك</span><span class="en">Materials Studio: plans, slides, worksheets, tests and games from your own book</span></figcaption></figure>
-    </div>
   </section>
 
   <section class="card new" id="whatsnew" hidden>
@@ -154,22 +175,65 @@
     <p id="notes"></p>
   </section>
 
-  <section class="card">
-    <h2><span class="ar">البرنامج بيعمل إيه؟</span><span class="en">What it does</span></h2>
-    <div class="feats">
-      <div class="feat"><div class="ic">📅</div><h3><span class="ar">تشغيل الأسبوع</span><span class="en">Run my week</span></h3>
-        <p><span class="ar">خطط الأسبوع على SharePoint، والواجبات والتقييمات على Schoology، جزء جزء مع علامة "تم" والوقت المتبقي.</span><span class="en">Weekly plans to SharePoint, assignments and assessments to Schoology, part by part with a Done mark and the time left.</span></p></div>
-      <div class="feat"><div class="ic">✅</div><h3><span class="ar">الحضور والملاحظات</span><span class="en">Attendance and marks</span></h3>
-        <p><span class="ar">حاضر، غائب، خروج مبكر، بدون واجب، بدون كتب، لم يشارك — ورسالة لولي الأمر على واتساب باسم المعلم والطالب.</span><span class="en">Present, absent, early exit, no homework, no books, didn't participate — with a WhatsApp message to the parent naming teacher and student.</span></p></div>
-      <div class="feat"><div class="ic">🎨</div><h3><span class="ar">استوديو المواد</span><span class="en">Materials Studio</span></h3>
-        <p><span class="ar">عروض بوربوينت بتصميمك أنت، وأوراق عمل وكتيّبات واختبارات من صفحات الكتاب نفسها، بالذكاء الاصطناعي المجاني.</span><span class="en">PowerPoints in your own design, worksheets, booklets and tests from the book's own pages, with free AI.</span></p></div>
-      <div class="feat"><div class="ic">🤖</div><h3><span class="ar">ذكاء اصطناعي مجاني</span><span class="en">Free AI, never stuck</span></h3>
-        <p><span class="ar">Gemini و Groq و OpenRouter و Mistral وغيرهم: لو واحد مشغول أو خلص حده، البرنامج ينقل للتاني لوحده.</span><span class="en">Gemini, Groq, OpenRouter, Mistral and more: if one is busy or out of quota, the app moves to the next by itself.</span></p></div>
-      <div class="feat"><div class="ic">📸</div><h3><span class="ar">سجل الإثبات</span><span class="en">Proof log</span></h3>
-        <p><span class="ar">كل نشر أو رسالة بتتأكد وتتسجل بصورة: إمتى، فين، لمين وليه — وملف PDF لأي فترة تختارها.</span><span class="en">Every publish and message is checked and kept with a screenshot: when, where, to whom and why — as a PDF for any dates you pick.</span></p></div>
-      <div class="feat"><div class="ic">🔒</div><h3><span class="ar">بياناتك عندك</span><span class="en">Your data stays with you</span></h3>
-        <p><span class="ar">البرنامج شغال على جهازك، ومفاتيحك محفوظة مشفّرة في ويندوز، وقسم الراتب مقفول بكلمة سر من 6 حروف.</span><span class="en">Runs on your own PC, keys kept encrypted by Windows, and the salary section locked with a 6-character password.</span></p></div>
-    </div>
+  <section id="pages">
+    <h2><span class="ar">كل صفحة في البرنامج بالصور</span><span class="en">Every page of the app, with pictures</span></h2>
+    <p class="tlead"><span class="ar">اضغط على أي صورة تكبر. الأسماء في الصور تجريبية.</span><span class="en">Press a picture to see it large. The names in the pictures are made up.</span></p>
+    <!-- tour -->
+<nav class="tmenu" aria-label="Pages"><a href="#p-today"><span class="ar">النهارده</span><span class="en">Today</span></a><a href="#p-overview"><span class="ar">نظرة على الأسبوع</span><span class="en">Week overview</span></a><a href="#p-publish"><span class="ar">النشر</span><span class="en">Publish</span></a><a href="#p-timetable"><span class="ar">الجدول</span><span class="en">Timetable</span></a><a href="#p-whatsapp"><span class="ar">واتساب</span><span class="en">WhatsApp</span></a><a href="#p-calendar"><span class="ar">التقويم</span><span class="en">Calendar</span></a><a href="#p-message"><span class="ar">إرسال رسالة</span><span class="en">Send message</span></a><a href="#p-dayatt"><span class="ar">حضور اليوم</span><span class="en">Day attendance</span></a><a href="#p-classatt"><span class="ar">حضور الحصة</span><span class="en">Classroom attendance</span></a><a href="#p-progress"><span class="ar">المتابعة والتذكيرات</span><span class="en">Progress &amp; reminders</span></a><a href="#p-followup"><span class="ar">المتابعة</span><span class="en">Follow-up</span></a><a href="#p-studentfile"><span class="ar">ملف الطالب</span><span class="en">Student file</span></a><a href="#p-parents"><span class="ar">رسائل أولياء الأمور</span><span class="en">Parent messages</span></a><a href="#p-studio"><span class="ar">استوديو المواد</span><span class="en">Materials Studio</span></a><a href="#p-sample"><span class="ar">اعمل زي النموذج</span><span class="en">Make from a sample</span></a><a href="#p-story"><span class="ar">فيديو قصة وأغنية</span><span class="en">Story video and song</span></a><a href="#p-pictures"><span class="ar">صور وبوسترات وخرائط ذهنية</span><span class="en">Pictures, posters and mind maps</span></a><a href="#p-edit"><span class="ar">تعديل فيديو وأكتر</span><span class="en">Edit video and more</span></a><a href="#p-platforms"><span class="ar">المنصات</span><span class="en">Platforms</span></a><a href="#p-me"><span class="ar">أنا (الخدمات)</span><span class="en">Me (services)</span></a><a href="#p-log"><span class="ar">السجل</span><span class="en">Log</span></a><a href="#p-guide"><span class="ar">الدليل</span><span class="en">Guide</span></a><a href="#p-settings"><span class="ar">الإعدادات</span><span class="en">Settings</span></a></nav>
+<h3 class="tgroup"><span class="ar">الداشبورد</span><span class="en">Dashboard</span></h3>
+<div class="tlist">
+<article class="tp" id="p-today"><div class="tt"><h4><span class="ar">النهارده</span><span class="en">Today</span></h4><p><span class="ar">يومك كله في شاشة واحدة أول ما تفتح البرنامج.</span><span class="en">Your whole day on one screen when the app opens.</span></p><ul><li class="ar">جدول النهارده والحصة الجاية بعد كام دقيقة، والمناوبات.</li><li class="ar">كروت سريعة: حضور اليوم، حضور الحصة، انشر كل حاجة، المتابعة، ملخص الأسبوع، التقارير.</li><li class="ar">«محتاج انتباهك»: حضور ما اتسجلش، طلاب عدّوا المهلة، تغييرات في الجدول.</li><li class="ar">التقدم بالأرقام لأي أسبوع: الحضور، شغل الطلاب على Schoology، الأسابيع المنشورة.</li><li class="en">Today's timetable, duties, and how many minutes until the next lesson.</li><li class="en">Quick cards: day attendance, classroom attendance, publish everything, follow-up, week summary, reports.</li><li class="en">“Needs attention”: attendance not taken, students past the grace period, timetable changes.</li><li class="en">Progress in numbers for any week: attendance, students' Schoology work, weeks published.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_today_0.webp" width="1200" height="717" loading="lazy" alt="النهارده · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_today_0.webp" width="1200" height="717" loading="lazy" alt="Today · Teachers' Assistant"></div></article>
+<article class="tp" id="p-overview"><div class="tt"><h4><span class="ar">نظرة على الأسبوع</span><span class="en">Week overview</span></h4><p><span class="ar">الأسبوع الجاي قبل ما يبدأ.</span><span class="en">The coming week before it starts.</span></p><ul><li class="ar">عدد خطط الدروس والتقييمات والواجبات ورسائل أولياء الأمور.</li><li class="ar">خطة كل يوم بمواعيدها من جدولك وخططك.</li><li class="ar">مهام النشر: إيه اللي خلص وإيه اللي لسه على كل منصة.</li><li class="ar">المواعيد القادمة والإجازات.</li><li class="en">How many lesson plans, assessments, assignments and parent messages.</li><li class="en">Each day's plan with its times from your timetable and plans.</li><li class="en">Publishing tasks: what is done and what is left on each platform.</li><li class="en">Coming deadlines and holidays.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_today_1.webp" width="1200" height="717" loading="lazy" alt="نظرة على الأسبوع · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_today_1.webp" width="1200" height="717" loading="lazy" alt="Week overview · Teachers' Assistant"></div></article>
+</div>
+<h3 class="tgroup"><span class="ar">المعلم</span><span class="en">Teacher</span></h3>
+<div class="tlist">
+<article class="tp" id="p-publish"><div class="tt"><h4><span class="ar">النشر</span><span class="en">Publish</span></h4><p><span class="ar">أسبوعك كله بضغطة واحدة، وبموافقتك.</span><span class="en">Your whole week with one press, and only with your approval.</span></p><ul><li class="ar">اختار الأسبوع والفصول، وعلّم على الأجزاء: الواجبات، الإعلانات، تحضير الدروس على Chalk، الخطط على SharePoint، الرسائل، والتقييمات لو عايزها.</li><li class="ar">«تجهيز» بيوريك كل حاجة هتروح فين قبل ما تتنشر.</li><li class="ar">كل جزء بيظهر جنبه «تم» أو السبب، والوقت الباقي.</li><li class="ar">لو شغّلته تاني مفيش حاجة بتتكرر.</li><li class="ar">الإجازات: البرنامج بيقترح اليوم البديل لكل فصل.</li><li class="en">Choose the week and classes and tick the parts: assignments, updates, lesson plans (Chalk), weekly plans (SharePoint), messages, and assessments if you want them.</li><li class="en">Prepare shows you where everything will go before anything is published.</li><li class="en">Every part shows Done or the reason, and the time left.</li><li class="en">Running it again duplicates nothing.</li><li class="en">Holidays: the app suggests the replacement day for each class.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_teacher_0.webp" width="1200" height="717" loading="lazy" alt="النشر · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_teacher_0.webp" width="1200" height="717" loading="lazy" alt="Publish · Teachers' Assistant"></div></article>
+<article class="tp" id="p-timetable"><div class="tt"><h4><span class="ar">الجدول</span><span class="en">Timetable</span></h4><p><span class="ar">حصصك ومناوباتك، والجرس بيفكّرك.</span><span class="en">Your lessons and duties, with a bell to remind you.</span></p><ul><li class="ar">بيتقرا من الخطة الأسبوعية المجمّعة (Word) أو من Chalk.</li><li class="ar">مواعيد الحصص، وتغييرات بتاريخ معيّن، وتنبيهات بجرس أو بصوت.</li><li class="ar">تغييرات الجدول اللي في جروبات واتساب بتستنى موافقتك.</li><li class="en">Read from the collective weekly plan (Word) or from Chalk.</li><li class="en">Bell times, changes for one date, and reminders by chime or voice.</li><li class="en">Timetable changes found in WhatsApp groups wait for your approval.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_teacher_1.webp" width="1200" height="717" loading="lazy" alt="الجدول · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_teacher_1.webp" width="1200" height="717" loading="lazy" alt="Timetable · Teachers' Assistant"></div></article>
+<article class="tp" id="p-whatsapp"><div class="tt"><h4><span class="ar">واتساب</span><span class="en">WhatsApp</span></h4><p><span class="ar">ملخص جروبات الشغل من غير ما تقرا كل الرسائل.</span><span class="en">A summary of your work groups without reading every message.</span></p><ul><li class="ar">اربط واتساب مرة واحدة بالكود، واكتب أسماء الجروبات.</li><li class="ar">كل 15 دقيقة: إعلانات، مهام، مواعيد وأسئلة.</li><li class="ar">البرنامج بيقرا الجروبات بس، ومبيبعتش فيها حاجة.</li><li class="en">Link WhatsApp once with the code and write your groups' names.</li><li class="en">Every 15 minutes: announcements, tasks, deadlines and questions.</li><li class="en">The app only reads your groups; it never sends anything to them.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_teacher_2.webp" width="1200" height="717" loading="lazy" alt="واتساب · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_teacher_2.webp" width="1200" height="717" loading="lazy" alt="WhatsApp · Teachers' Assistant"></div></article>
+<article class="tp" id="p-calendar"><div class="tt"><h4><span class="ar">التقويم</span><span class="en">Calendar</span></h4><p><span class="ar">أسابيع الدراسة كلها في شاشة واحدة.</span><span class="en">All the school weeks on one screen.</span></p><ul><li class="ar">الأسبوع الحالي متعلّم، والإجازات ومواعيد تسليم Schoology.</li><li class="en">The current week is marked, with holidays and Schoology deadlines.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_teacher_3.webp" width="1200" height="717" loading="lazy" alt="التقويم · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_teacher_3.webp" width="1200" height="717" loading="lazy" alt="Calendar · Teachers' Assistant"></div></article>
+<article class="tp" id="p-message"><div class="tt"><h4><span class="ar">إرسال رسالة</span><span class="en">Send message</span></h4><p><span class="ar">رسالة عاجلة أو محددة لأولياء أمور فصل أو كل الفصول.</span><span class="en">An urgent or specific message to the parents of one class or all of them.</span></p><ul><li class="ar">الموضوع: مسابقة، امتحان، إملاء، رحلة، فعالية، واجب، تذكير.</li><li class="ar">«معاينة» بتوريك هتوصل لمين بالظبط قبل ما تبعت.</li><li class="ar">تقرير بكل طالب: اتبعتت له ولا لأ، وبيتحفظ في السجل.</li><li class="en">About: competition, exam, dictation, trip, event, homework, reminder.</li><li class="en">Preview shows exactly who it will reach before you send.</li><li class="en">A report for every student: sent or not, kept in the Log.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_teacher_4.webp" width="1200" height="717" loading="lazy" alt="إرسال رسالة · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_teacher_4.webp" width="1200" height="717" loading="lazy" alt="Send message · Teachers' Assistant"></div></article>
+</div>
+<h3 class="tgroup"><span class="ar">الطالب</span><span class="en">Student</span></h3>
+<div class="tlist">
+<article class="tp" id="p-dayatt"><div class="tt"><h4><span class="ar">حضور اليوم</span><span class="en">Day attendance</span></h4><p><span class="ar">حضور الفصل بيفتح فورًا ويتحفظ في Schoology بعد مراجعتك.</span><span class="en">The class opens at once and is saved to Schoology after you check it.</span></p><ul><li class="ar">حاضر، غياب بعذر، غياب، تأخير، خروج بدري.</li><li class="ar">«سجّل الباقي حاضر» بضغطة، وبحث عن طالب.</li><li class="ar">تقرير الحضور لأي فترة.</li><li class="en">Present, excused, absent, tardy, early exit.</li><li class="en">“Mark the rest present” in one press, and search for a student.</li><li class="en">An attendance report for any dates.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_pupils_0.webp" width="1200" height="717" loading="lazy" alt="حضور اليوم · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_pupils_0.webp" width="1200" height="717" loading="lazy" alt="Day attendance · Teachers' Assistant"></div></article>
+<article class="tp" id="p-classatt"><div class="tt"><h4><span class="ar">حضور الحصة</span><span class="en">Classroom attendance</span></h4><p><span class="ar">كل حصة لوحدها؛ الحصة اللي شغالة دلوقتي بتفتح لوحدها.</span><span class="en">Each lesson on its own; the one now opens by itself.</span></p><ul><li class="ar">ست زراير لكل طالب: حاضر، غايب، خروج بدري، من غير واجب، من غير كتب، ما شاركش.</li><li class="ar">رسالة لولي الأمر باسم المدرّس والطالب على Schoology والإيميل وواتساب.</li><li class="en">Six buttons per student: present, absent, early exit, no homework, no books, did not take part.</li><li class="en">A message to the parent with the teacher's and student's names by Schoology, email and WhatsApp.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_pupils_1.webp" width="1200" height="717" loading="lazy" alt="حضور الحصة · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_pupils_1.webp" width="1200" height="717" loading="lazy" alt="Classroom attendance · Teachers' Assistant"></div></article>
+<article class="tp" id="p-progress"><div class="tt"><h4><span class="ar">المتابعة والتذكيرات</span><span class="en">Progress &amp; reminders</span></h4><p><span class="ar">مين خلّص كل واجب وتقييم على Schoology.</span><span class="en">Who finished each Schoology assignment and assessment.</span></p><ul><li class="ar">تلات حالات واضحة: تم، قيد التنفيذ، ما اتسلّمش (بعد الموعد بس).</li><li class="ar">«فكّر اللي ما خلصوش»: للطالب ولولي الأمر بموافقتك.</li><li class="ar">تقارير الطلاب Word وPDF.</li><li class="en">Three clear states: done, in progress, not handed in (only after the deadline).</li><li class="en">“Remind students who haven't finished”: to the student and parent, with your approval.</li><li class="en">Student reports in Word and PDF.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_pupils_2.webp" width="1200" height="717" loading="lazy" alt="المتابعة والتذكيرات · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_pupils_2.webp" width="1200" height="717" loading="lazy" alt="Progress &amp; reminders · Teachers' Assistant"></div></article>
+<article class="tp" id="p-followup"><div class="tt"><h4><span class="ar">المتابعة</span><span class="en">Follow-up</span></h4><p><span class="ar">الشغل المتأخر من غير ما تلاحقه بنفسك.</span><span class="en">Late work without chasing it yourself.</span></p><ul><li class="ar">مهلة بعد الموعد وتذكيرات كل كام يوم بتلات طرق.</li><li class="ar">بعد المهلة القرار ليك: تمديد، إعفاء، أو صفر في Schoology.</li><li class="ar">«تصحيح الإجابات»: بيقرا إجابات الطلاب ويصححها على نموذج الإجابة، وانت بتراجع قبل الإرسال.</li><li class="en">A grace period after the deadline and reminders every few days, three ways.</li><li class="en">After it the decision is yours: extend, excuse, or zero in Schoology.</li><li class="en">Check answers: reads students' answers and marks them against the key; you look before anything is sent.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_pupils_3.webp" width="1200" height="717" loading="lazy" alt="المتابعة · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_pupils_3.webp" width="1200" height="717" loading="lazy" alt="Follow-up · Teachers' Assistant"></div></article>
+<article class="tp" id="p-studentfile"><div class="tt"><h4><span class="ar">ملف الطالب</span><span class="en">Student file</span></h4><p><span class="ar">دوّر على أي طالب بالاسم.</span><span class="en">Find any student by name.</span></p><ul><li class="ar">كل أعماله على Schoology، حضوره، ملاحظات الحصة، والرسائل اللي اتبعتت.</li><li class="ar">تقرير PDF، أو إيميل للإدارة.</li><li class="en">All their Schoology work, attendance, in-class notes and messages sent.</li><li class="en">A PDF report, or an email to the administration.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_pupils_4.webp" width="1200" height="717" loading="lazy" alt="ملف الطالب · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_pupils_4.webp" width="1200" height="717" loading="lazy" alt="Student file · Teachers' Assistant"></div></article>
+<article class="tp" id="p-parents"><div class="tt"><h4><span class="ar">رسائل أولياء الأمور</span><span class="en">Parent messages</span></h4><p><span class="ar">رسالة الأسبوع لكل فصل جاهزة بصيغتك.</span><span class="en">The week's message for each class, ready in your wording.</span></p><ul><li class="ar">عدّل النص أو استخدمه لباقي الفصول.</li><li class="ar">بتتنشر بس بعد ما التقييم والواجب يتأكدوا في Schoology.</li><li class="en">Edit the text or use it for the other classes.</li><li class="en">Posted only after the assessment and assignment are verified in Schoology.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_pupils_5.webp" width="1200" height="717" loading="lazy" alt="رسائل أولياء الأمور · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_pupils_5.webp" width="1200" height="717" loading="lazy" alt="Parent messages · Teachers' Assistant"></div></article>
+</div>
+<h3 class="tgroup"><span class="ar">المواد</span><span class="en">Materials</span></h3>
+<div class="tlist">
+<article class="tp" id="p-studio"><div class="tt"><h4><span class="ar">استوديو المواد</span><span class="en">Materials Studio</span></h4><p><span class="ar">كل مواد الأسبوع من كتابك انت.</span><span class="en">All the week's materials from your own book.</span></p><ul><li class="ar">اختار الفولدر والمادة، واكتب أرقام الصفحات أو أسماء الوحدات: البرنامج بيلاقيها في الـ PDF حتى لو متصوّر.</li><li class="ar">خطط، عروض بوربوينت، أوراق عمل، كتيّبات، تقييمات وواجبات Schoology، اختبارات وألعاب HTML.</li><li class="ar">ذكاء اصطناعي مجاني: لو واحد مشغول التاني يكمّل.</li><li class="ar">معاينة كل صفحة، وإعادة، وتنزيل.</li><li class="en">Choose the folder and subject and type the pages or units: the app finds them in the PDF, even a scanned one.</li><li class="en">Plans, PowerPoints, worksheets, booklets, Schoology assessments and assignments, quizzes, exams and HTML games.</li><li class="en">Free AI: if one is busy, another finishes the work.</li><li class="en">Preview every page, make it again, download.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_mstudio_0.webp" width="1200" height="717" loading="lazy" alt="استوديو المواد · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_mstudio_0.webp" width="1200" height="717" loading="lazy" alt="Materials Studio · Teachers' Assistant"></div></article>
+<article class="tp" id="p-sample"><div class="tt"><h4><span class="ar">اعمل زي النموذج</span><span class="en">Make from a sample</span></h4><p><span class="ar">أي نوع مادة بنفس شكل نموذجك.</span><span class="en">Any kind of material in the look of your sample.</span></p><ul><li class="ar">ارفق المصادر والنموذج واختار الصفحات.</li><li class="ar">نفس التنسيق والجداول والخطوط والألوان، ومقارنة صورة بصورة.</li><li class="en">Attach the sources and the sample and choose the pages.</li><li class="en">The same layout, tables, fonts and colours, compared picture by picture.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_mstudio_1.webp" width="1200" height="717" loading="lazy" alt="اعمل زي النموذج · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_mstudio_1.webp" width="1200" height="717" loading="lazy" alt="Make from a sample · Teachers' Assistant"></div></article>
+</div>
+<h3 class="tgroup"><span class="ar">الوسائط</span><span class="en">Media</span></h3>
+<div class="tlist">
+<article class="tp" id="p-story"><div class="tt"><h4><span class="ar">فيديو قصة وأغنية</span><span class="en">Story video and song</span></h4><p><span class="ar">قصص وأغاني للأطفال من موضوع درسك.</span><span class="en">Stories and songs for children from your lesson.</span></p><ul><li class="ar">نفس الشخصيات في كل مشهد، صوت لكل شخصية، والكلمة اللي بتتقال بتنوّر.</li><li class="ar">مستوى A1 لـ B1، من دقيقة لـ 8 دقايق.</li><li class="ar">أغنية بكلمات الدرس على الشاشة.</li><li class="en">The same characters in every scene, a voice for each, and the spoken word lights up.</li><li class="en">Level A1 to B1, from one to eight minutes.</li><li class="en">A song with your lesson words on the screen.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_media_0.webp" width="1200" height="717" loading="lazy" alt="فيديو قصة وأغنية · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_media_0.webp" width="1200" height="717" loading="lazy" alt="Story video and song · Teachers' Assistant"><img class="ar tshot" src="shots/ar/ta_media_1.webp" width="1200" height="717" loading="lazy" alt="فيديو قصة وأغنية · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_media_1.webp" width="1200" height="717" loading="lazy" alt="Story video and song · Teachers' Assistant"></div></article>
+<article class="tp" id="p-pictures"><div class="tt"><h4><span class="ar">صور وبوسترات وخرائط ذهنية</span><span class="en">Pictures, posters and mind maps</span></h4><p><span class="ar">صور بـ 12 ستايل وبوسترات جاهزة للطباعة.</span><span class="en">Pictures in 12 styles and posters ready to print.</span></p><ul><li class="ar">الذكاء الاصطناعي بيكتب كلمات البوستر.</li><li class="ar">خريطة ذهنية، إنفوجرافيك، ومحادثة بصوتين.</li><li class="en">The AI writes the poster's words.</li><li class="en">Mind map, infographic, and a conversation with two voices.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_media_2.webp" width="1200" height="717" loading="lazy" alt="صور وبوسترات وخرائط ذهنية · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_media_2.webp" width="1200" height="717" loading="lazy" alt="Pictures, posters and mind maps · Teachers' Assistant"><img class="ar tshot" src="shots/ar/ta_media_3.webp" width="1200" height="717" loading="lazy" alt="صور وبوسترات وخرائط ذهنية · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_media_3.webp" width="1200" height="717" loading="lazy" alt="Pictures, posters and mind maps · Teachers' Assistant"></div></article>
+<article class="tp" id="p-edit"><div class="tt"><h4><span class="ar">تعديل فيديو وأكتر</span><span class="en">Edit video and more</span></h4><p><span class="ar">محرر فيديو بسيط جوه البرنامج.</span><span class="en">A simple video editor inside the app.</span></p><ul><li class="ar">قص، كلام، انتقالات وموسيقى، بمقاس عريض أو موبايل أو مربع.</li><li class="ar">بوربوينت لفيديو، مؤثرات صوتية، ولقطات متحركة.</li><li class="en">Trim, words, transitions and music, wide, phone or square.</li><li class="en">PowerPoint to video, sound effects and moving clips.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_media_4.webp" width="1200" height="717" loading="lazy" alt="تعديل فيديو وأكتر · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_media_4.webp" width="1200" height="717" loading="lazy" alt="Edit video and more · Teachers' Assistant"><img class="ar tshot" src="shots/ar/ta_media_5.webp" width="1200" height="717" loading="lazy" alt="تعديل فيديو وأكتر · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_media_5.webp" width="1200" height="717" loading="lazy" alt="Edit video and more · Teachers' Assistant"></div></article>
+</div>
+<h3 class="tgroup"><span class="ar">باقي الصفحات</span><span class="en">The other pages</span></h3>
+<div class="tlist">
+<article class="tp" id="p-platforms"><div class="tt"><h4><span class="ar">المنصات</span><span class="en">Platforms</span></h4><p><span class="ar">مدرستك مش على Schoology؟ البرنامج بيشتغل مع غيرها.</span><span class="en">Not on Schoology? The app works with others.</span></p><ul><li class="ar">Google Classroom وTeams وMoodle وCanvas وBlackboard وغيرهم.</li><li class="ar">انشر مادة أو واجب أو إعلان لأكتر من فصل، بعد ما تضغط Post.</li><li class="en">Google Classroom, Teams, Moodle, Canvas, Blackboard and more.</li><li class="en">Post a material, an assignment or an announcement to several classes, only after you press Post.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_platforms_0.webp" width="1200" height="717" loading="lazy" alt="المنصات · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_platforms_0.webp" width="1200" height="717" loading="lazy" alt="Platforms · Teachers' Assistant"></div></article>
+<article class="tp nopic" id="p-me"><div class="tt"><h4><span class="ar">أنا (الخدمات)</span><span class="en">Me (services)</span></h4><p><span class="ar">طلبات الموارد البشرية وبياناتك.</span><span class="en">Your HR requests and data.</span></p><ul><li class="ar">طلباتك وحالتها، والطلب الجديد بيتملا ليك ومبيتبعتش غير بعد موافقتك.</li><li class="ar">تقدير الراتب مقفول بكلمة سر من 6 حروف.</li><li class="en">Your requests and their state; a new one is filled for you and sent only after you confirm.</li><li class="en">The salary estimate is locked with a 6-character password.</li></ul></div></article>
+<article class="tp" id="p-log"><div class="tt"><h4><span class="ar">السجل</span><span class="en">Log</span></h4><p><span class="ar">إثبات لكل حاجة اتنشرت أو اتبعتت.</span><span class="en">Proof of everything published or sent.</span></p><ul><li class="ar">إمتى وفين ولمين وليه والنتيجة، وصورة من المنصة.</li><li class="ar">فلتر بالتاريخ والمنصة، وملف PDF.</li><li class="en">When, where, to whom, why and the result, with a picture from the platform.</li><li class="en">Filter by date and platform, and a PDF.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_proofs_0.webp" width="1200" height="717" loading="lazy" alt="السجل · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_proofs_0.webp" width="1200" height="717" loading="lazy" alt="Log · Teachers' Assistant"></div></article>
+<article class="tp" id="p-guide"><div class="tt"><h4><span class="ar">الدليل</span><span class="en">Guide</span></h4><p><span class="ar">شرح كل صفحة جوه البرنامج، بالعربي والإنجليزي.</span><span class="en">Every page explained inside the app, in Arabic and English.</span></p><ul><li class="ar">زرار بيفتح الصفحة نفسها، ونسخة PDF.</li><li class="ar">«شغّل الإعداد تاني» بيمشي معاك خطوة خطوة.</li><li class="en">A button opens the page itself, and there is a PDF copy.</li><li class="en">“Run the setup again” walks you through it step by step.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_guide_0.webp" width="1200" height="717" loading="lazy" alt="الدليل · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_guide_0.webp" width="1200" height="717" loading="lazy" alt="Guide · Teachers' Assistant"></div></article>
+<article class="tp" id="p-settings"><div class="tt"><h4><span class="ar">الإعدادات</span><span class="en">Settings</span></h4><p><span class="ar">لغتك وشكل البرنامج وحساباتك.</span><span class="en">Your language, the look and your accounts.</span></p><ul><li class="ar">عربي، إنجليزي، أردو، وخمس ألوان منها الليلي.</li><li class="ar">الفولدرات، قوالب الرسائل، أرقام أولياء الأمور، واتساب، ومفاتيح الذكاء الاصطناعي.</li><li class="en">Arabic, English, Urdu, and five looks including night.</li><li class="en">Folders, message templates, parent contacts, WhatsApp and AI keys.</li></ul></div><div class="ti"><img class="ar tshot" src="shots/ar/ta_settings_language.webp" width="1200" height="717" loading="lazy" alt="الإعدادات · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_settings_language.webp" width="1200" height="717" loading="lazy" alt="Settings · Teachers' Assistant"><img class="ar tshot" src="shots/ar/ta_settings_0.webp" width="1200" height="717" loading="lazy" alt="الإعدادات · Teachers' Assistant"><img class="en tshot" src="shots/en/ta_settings_0.webp" width="1200" height="717" loading="lazy" alt="Settings · Teachers' Assistant"></div></article>
+</div>
+<!-- /tour -->
+  </section>
+
+  <section class="card" style="margin-top:22px">
+    <h2><span class="ar">ليه تثق فيه؟</span><span class="en">Why you can trust it</span></h2>
+    <ul class="tick">
+      <li><span class="ar">مفيش حاجة بتتنشر أو بتتبعت من غير موافقتك</span><span class="en">Nothing is published or sent without your approval</span></li>
+      <li><span class="ar">بيانات الطلاب بتفضل على جهازك</span><span class="en">Student data stays on your own PC</span></li>
+      <li><span class="ar">كلمات السر بتكتبها انت في صفحات المدرسة نفسها</span><span class="en">You type your passwords on the school's own pages</span></li>
+      <li><span class="ar">مفاتيح الذكاء الاصطناعي محفوظة في ويندوز، مش في ملفات</span><span class="en">AI keys are kept by Windows, never in files</span></li>
+      <li><span class="ar">كل عملية بتتأكد على المنصة وتتسجل بإثبات</span><span class="en">Every action is checked on the platform and kept with proof</span></li>
+      <li><span class="ar">مجاني للأبد: من غير اشتراك ولا كود</span><span class="en">Free forever: no subscription and no code</span></li>
+    </ul>
   </section>
 
   <section class="card warn">
@@ -193,7 +257,7 @@
     <ul class="tick">
       <li><span class="ar">ويندوز 10 أو 11</span><span class="en">Windows 10 or 11</span></li>
       <li><span class="ar">Microsoft Edge (موجود في ويندوز)</span><span class="en">Microsoft Edge (comes with Windows)</span></li>
-      <li><span class="ar">حساب معارف (Schoology و SharePoint)</span><span class="en">Your Maarif account (Schoology and SharePoint)</span></li>
+      <li><span class="ar">حساب المدرسة (Schoology و SharePoint)</span><span class="en">Your school account (Schoology and SharePoint)</span></li>
       <li><span class="ar">Outlook الكلاسيك لنسخ الإيميل (اختياري)</span><span class="en">Classic Outlook for email copies (optional)</span></li>
       <li><span class="ar">واتساب على موبايلك لرسائل أولياء الأمور (اختياري)</span><span class="en">WhatsApp on your phone for parent messages (optional)</span></li>
       <li><span class="ar">التحديثات بتنزل لوحدها من جوه البرنامج</span><span class="en">Updates come by themselves inside the app</span></li>
@@ -217,7 +281,7 @@
     <a href="perfect-talk/">Perfect Talk with Waleed Waley</a></p>
 </main>
 
-<footer><span class="ar">مساعد المعلم – معارف · تطوير وليد والي</span><span class="en">Maarif Teachers' Assistant App · Developed by Waleed Waley</span></footer>
+<footer><span class="ar">مساعد المعلم · تطوير وليد والي</span><span class="en">Teachers' Assistant App · Developed by Waleed Waley</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -240,6 +304,10 @@
     document.getElementById('copy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(SHORT); };
     document.getElementById('copy2').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText('https://tinyurl.com/maarif-teacher-setup'); };
     try { new QRCode(document.getElementById('qr'), { text: SHORT, width: 170, height: 170 }); } catch (e) {}
+    // a picture opens large
+    var zoom = document.createElement('dialog'); zoom.className = 'zoom'; zoom.appendChild(new Image()); document.body.appendChild(zoom);
+    zoom.onclick = function () { zoom.close(); };
+    document.querySelectorAll('.tshot').forEach(function (i) { i.onclick = function () { zoom.firstChild.src = i.src; zoom.firstChild.alt = i.alt; zoom.showModal(); }; });
     fetch('https://api.github.com/repos/waleedwaley2/teachers-assistant-updates/releases/latest')
       .then(function (r) { return r.json(); })
       .then(function (j) {
